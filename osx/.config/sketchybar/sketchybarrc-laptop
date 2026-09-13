@@ -88,17 +88,9 @@ sketchybar --add item codex_usage left \
     padding_left=5 \
     icon=󰚩 \
     icon.color=0xffcad3f5 \
-    update_freq=600 \
+    update_freq=300 \
     script="$PLUGIN_SHARED_DIR/codex_usage.sh" \
     --subscribe codex_usage system_woke mouse.clicked
-
-sketchybar --add item claude_usage left \
-    --set claude_usage \
-    icon=✳ \
-    icon.color=0xfff5a97f \
-    update_freq=600 \
-    script="$PLUGIN_SHARED_DIR/claude_usage.sh" \
-    --subscribe claude_usage system_woke mouse.clicked
 
 sketchybar --add item weather.moon q \
     --set weather.moon \
