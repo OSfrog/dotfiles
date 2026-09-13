@@ -65,7 +65,8 @@ program = "/opt/homebrew/opt/fish/bin/fish"
 
 [window]
 decorations = "buttonless"
-opacity = 0.94
+opacity = 0.50
+blur = true
 option_as_alt = "Both"
 
 [window.padding]
