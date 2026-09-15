@@ -126,6 +126,9 @@ map("n", "<leader>gg", "<CMD>LazyGit<CR>", { desc = "Git GUI" })
 map("n", "<leader>gq", function()
   require("configs.diffview_qf").open()
 end, { desc = "Unstaged files to quickfix (Diffview)" })
+map("n", "<leader>ga", function()
+  require("configs.diffview_qf").open_branch()
+end, { desc = "Current branch files vs default branch to quickfix (Diffview)" })
 
 -- Debugging Mappings
 map("n", "<leader>db", "<cmd>lua require'dap'.toggle_breakpoint()<CR>", { desc = "toggle breakpoint" })
