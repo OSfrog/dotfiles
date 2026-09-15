@@ -70,13 +70,14 @@ vim.cmd [[
   augroup END
 ]]
 
--- Open unstaged Git files in Diffview from quickfix list
+-- Open Git file lists from quickfix: <CR> opens the file normally,
+-- <leader><CR> opens it in Diffview
 autocmd("FileType", {
   pattern = "qf",
   callback = function(event)
-    local function open_entry()
+    local function get_diffview_target()
       local qf_info = vim.fn.getqflist({ context = 1 })
-      if qf_info.context and type(qf_info.context) == "table" and qf_info.context.type == "diffview_git_unstaged" then
+      if qf_info.context and type(qf_info.context) == "table" and vim.startswith(qf_info.context.type or "", "diffview_git_") then
         local line = vim.fn.line(".")
         local items = vim.fn.getqflist()
         local item = items[line]
@@ -86,15 +87,33 @@ autocmd("FileType", {
             filename = vim.api.nvim_buf_get_name(item.bufnr)
           end
           if filename and filename ~= "" then
-            require("configs.diffview_qf").open_file(filename, qf_info.context.root)
-            return
+            return filename, qf_info.context.root, qf_info.context.diff_args
           end
         end
       end
+      return nil
+    end
+
+    local function open_entry()
       vim.cmd("silent! " .. vim.fn.line(".") .. "cc")
     end
 
-    vim.keymap.set("n", "<CR>", open_entry, { buffer = event.buf, silent = true, desc = "Open in Diffview" })
-    vim.keymap.set("n", "<2-LeftMouse>", open_entry, { buffer = event.buf, silent = true, desc = "Open in Diffview" })
+    local function open_entry_diff()
+      local filename, root, diff_args = get_diffview_target()
+      if filename then
+        require("configs.diffview_qf").open_file(filename, root, diff_args)
+        return
+      end
+      open_entry()
+    end
+
+    vim.keymap.set("n", "<CR>", open_entry, { buffer = event.buf, silent = true, desc = "Open file" })
+    vim.keymap.set("n", "<2-LeftMouse>", open_entry, { buffer = event.buf, silent = true, desc = "Open file" })
+    vim.keymap.set(
+      "n",
+      "<leader><CR>",
+      open_entry_diff,
+      { buffer = event.buf, silent = true, desc = "Open in Diffview" }
+    )
   end,
 })
