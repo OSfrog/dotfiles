@@ -63,6 +63,7 @@ return {
         "typescript",
         "vim",
         "vimdoc",
+        "yaml",
       }
 
       require("nvim-treesitter").setup {}
