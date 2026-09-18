@@ -145,27 +145,18 @@ return {
     },
   },
   {
+    -- `main` is a full rewrite with a different setup API and no
+    -- lazy-loading support; see lua/configs/treesitter.lua for the install +
+    -- highlight/indent wiring this now requires.
     "nvim-treesitter/nvim-treesitter",
+    lazy = false,
+    build = ":TSUpdate",
     dependencies = {
       "nvim-treesitter/nvim-treesitter-textobjects",
     },
-    opts = {
-      ensure_installed = {
-        "vim",
-        "vimdoc",
-        "lua",
-        "html",
-        "css",
-        "javascript",
-        "typescript",
-        "tsx",
-        "json",
-        "yaml",
-        "toml",
-        "markdown",
-        "bash",
-      },
-    },
+    config = function()
+      require("configs.treesitter").setup()
+    end,
   },
   {
     "nvim-telescope/telescope.nvim",
